@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>맑은별 성장연구소</title>
+    <link>https://malgeunbyeol.netlify.app/</link>
+    <atom:link href="https://malgeunbyeol.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>맑은별 성장연구소는 유·아동·청소년부터 성인, 부부·가족까지 생애 전반의 심리상담과 정서적 성장을 지원하는 광주 심리상담 기관입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 11 Dec 2026 12:40:00 GMT</lastBuildDate>
+    <item>
+      <title>맑은별 성장연구소 홈</title>
+      <link>https://malgeunbyeol.netlify.app/</link>
+      <guid isPermaLink="true">https://malgeunbyeol.netlify.app/</guid>
+      <description>유·아동·청소년부터 성인, 부부·가족까지 심리상담을 제공하는 사회적경제 선도기업 맑은별 성장연구소입니다.</description>
+      <pubDate>Fri, 11 Dec 2026 12:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>센터소개</title>
+      <link>https://malgeunbyeol.netlify.app/#about</link>
+      <guid isPermaLink="true">https://malgeunbyeol.netlify.app/#about</guid>
+      <description>대표이사 인사말과 비전, 전문가 소개, 오시는 길(남구 서문대로 775-5) 안내입니다.</description>
+      <pubDate>Fri, 11 Dec 2026 12:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>상담안내</title>
+      <link>https://malgeunbyeol.netlify.app/#guide</link>
+      <guid isPermaLink="true">https://malgeunbyeol.netlify.app/#guide</guid>
+      <description>대상별 상담(유·아동, 청소년, 성인, 부부·가족), 심리검사(종합심리검사, 다원재능검사, 부모-자녀 놀이평가), 상담절차 안내입니다.</description>
+      <pubDate>Fri, 11 Dec 2026 12:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>상담영역</title>
+      <link>https://malgeunbyeol.netlify.app/#programs</link>
+      <guid isPermaLink="true">https://malgeunbyeol.netlify.app/#programs</guid>
+      <description>일반상담(모래놀이·놀이·미술 상담, 언어치료, 성인 심리상담, 부부·가족상담, 기업 EAP, 집단상담)과 바우처상담 안내입니다.</description>
+      <pubDate>Fri, 11 Dec 2026 12:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>상담예약</title>
+      <link>https://malgeunbyeol.netlify.app/#reserve</link>
+      <guid isPermaLink="true">https://malgeunbyeol.netlify.app/#reserve</guid>
+      <description>온라인으로 이름, 연락처, 희망 일시, 상담 대상을 남기면 센터에서 전화로 일정을 안내합니다. 전화 062-672-0800.</description>
+      <pubDate>Fri, 11 Dec 2026 12:40:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
