@@ -10,11 +10,11 @@ const SITEMAP=[
  {id:'about',t:'센터소개',href:'#about',sub:[['인사말·비전','#greeting'],['전문가 소개','#expert'],['오시는 길','#location']]},
  {id:'guide',t:'상담안내',href:'#guide',sub:[['대상별 상담','#target'],['심리검사','#test'],['상담절차','#process']]},
  {id:'programs',t:'상담영역',href:'#programs',sub:[['일반상담','#general'],['바우처상담','#voucher']]},
- {id:'community',t:'커뮤니티',href:'#community',sub:[['공지사항','#notice'],['갤러리','#gallery'],['Q&A','#qna']]},
+ {id:'community',t:'커뮤니티',href:'#community',sub:[['공지사항','#notice'],['갤러리','#sec-gallery'],['Q&A','#qna']]},
  {id:'shop',t:'상품판매',href:'#shop',sub:[['맑은별 마음구급상자','#shop-kit'],['책판매','#shop-book'],['수업키트','#shop-class']]},
  {id:'reserve',t:'상담예약',href:'#reserve',sub:[['온라인 예약 신청','#reserve']]}
 ];
-const READY=new Set(['#community','#notice','#gallery','#qna','#shop','#shop-kit','#shop-book','#shop-class']);
+const READY=new Set(['#community','#notice','#qna','#shop','#shop-kit','#shop-book','#shop-class']);
 $('#gnb').innerHTML=SITEMAP.map(m=>`<li><a href="${m.href}" data-v="${m.id}">${m.t}</a><div class="sub">${m.sub.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('')}</div></li>`).join('');
 $('#maccs').innerHTML=SITEMAP.map(m=>`<div class="macc"><button aria-expanded="false">${m.t}${CHEV}</button><div class="msub"><div>${m.sub.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('')}</div></div></div>`).join('');
 $$('.macc>button').forEach(b=>b.onclick=()=>{const p=b.parentNode,o=!p.classList.contains('open');$$('.macc').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false)});if(o){p.classList.add('open');b.setAttribute('aria-expanded',true)}});

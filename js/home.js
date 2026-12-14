@@ -109,3 +109,15 @@ goSpace(0,true);
 
 addEventListener('keydown',e=>{if($('#m-light.open')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){goSpace(si+(e.key==='ArrowRight'?1:-1));$('#lbImg').src='images/'+spaces[si].img}});
 })();
+
+/* ---------- 활동 갤러리: 더보기 + 크게 보기 ---------- */
+(function(){
+  const grid=document.getElementById('glGrid'), more=document.getElementById('glMore');
+  if(!grid)return;
+  if(more)more.onclick=()=>{grid.classList.add('all');more.parentNode.remove()};
+  grid.querySelectorAll('.gl-item').forEach(f=>{
+    f.tabIndex=0; f.setAttribute('role','button');
+    const open=()=>{const im=f.querySelector('img');const lb=document.getElementById('lbImg');lb.src=im.src;lb.alt=im.alt;window.MB_openModal('light')};
+    f.onclick=open; f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+  });
+})();
