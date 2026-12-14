@@ -804,3 +804,4 @@ section{position:relative}
 .team-grid .tm-card{width:calc((100% - 40px)/3)}
 @media (max-width:1024px){.team-grid .tm-card{width:calc((100% - 20px)/2)}}
 @media (max-width:640px){.team-grid .tm-card{width:100%}}
+.tm-top{display:block}
