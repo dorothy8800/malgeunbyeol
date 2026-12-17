@@ -910,3 +910,54 @@ section{position:relative}
 @media (max-width:560px){.ntc-list li{grid-template-columns:auto 1fr;padding:14px 16px}.ntc-list time{grid-column:2}}
 .worry h2 em{font-style:normal;color:var(--main)}
 .hours div small{color:rgba(255,255,255,.72)!important}
+
+/* ---------- v2.1 — 참고 시안 내용 반영용 ---------- */
+.hero-kick{display:block;font-weight:700;color:var(--main-d);font-size:16px;margin-bottom:10px}
+.nums4{grid-template-columns:repeat(4,1fr)}
+.num .val.txt{font-size:clamp(26px,2.4vw,34px);margin-top:18px;letter-spacing:-.02em}
+@media (max-width:1024px){.nums4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.nums4{grid-template-columns:1fr}.num .val.txt{font-size:24px}}
+.lock{margin-top:22px;display:flex;gap:16px;align-items:center;background:var(--navy-d);color:rgba(255,255,255,.8);border-radius:22px;padding:20px 26px}
+.lock span{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#7FD6D2}
+.lock span svg{width:22px}
+.lock p{font-size:14.5px}
+.lock b{display:block;color:#fff;font-size:17px;margin-bottom:2px}
+.quick-sec{background:var(--cream)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.quick a{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.quick a:hover{transform:translateY(-5px);box-shadow:0 22px 44px -28px rgba(11,79,82,.5)}
+.quick .ph{aspect-ratio:4/3;overflow:hidden}
+.quick .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.quick a:hover .ph img{transform:scale(1.06)}
+.quick .bd{padding:18px 20px 22px}
+.quick b{display:flex;justify-content:space-between;align-items:center;font-size:19px;color:var(--navy-d);font-weight:800}
+.quick b i{width:30px;height:30px;border-radius:50%;background:var(--main-xl);color:var(--main-d);display:grid;place-items:center}
+.quick b i svg{width:14px}
+.quick span{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}
+@media (max-width:1024px){.quick{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.quick{gap:10px}.quick .bd{padding:12px 14px 16px}.quick b{font-size:16px}.quick span{font-size:12.5px}}
+.cl{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cl li{display:flex;gap:10px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:15px;color:var(--ink)}
+.cl svg{flex:0 0 20px;width:20px;color:var(--main-d)}
+@media (max-width:640px){.cl{grid-template-columns:1fr}}
+.vals3{max-width:1000px;margin:0 auto}
+.slogan{text-align:center;margin-top:36px;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,26px);color:var(--main-d)}
+#expert .team-head{margin:48px 0 18px;text-align:left;max-width:1100px;margin-left:auto;margin-right:auto}
+#expert .team-head h3{font-size:22px;display:flex;align-items:center;gap:10px}
+#expert .team-head h3::before{content:"";width:24px;height:2px;background:var(--main)}
+.team5 .tm-card{width:calc((100% - 40px)/3)}
+.tm-card .tm-role{display:block}
+@media (max-width:1024px){.team5 .tm-card{width:calc((100% - 20px)/2)}}
+@media (max-width:640px){.team5 .tm-card{width:100%}}
+.pv{margin:18px 0 4px;background:var(--cream);border-radius:14px;padding:6px 16px 10px;font-size:13.5px;color:var(--ink-2)}
+.pv table{width:100%;border-collapse:collapse}
+.pv th,.pv td{text-align:left;padding:7px 0;vertical-align:top;border-top:1px solid var(--line)}
+.pv tr:first-child th,.pv tr:first-child td{border-top:0}
+.pv th{width:6.5em;color:var(--navy-d);font-weight:700}
+.loc-card .nav-btn{margin-top:auto;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.loc-card .nav-btn:hover{background:#fff;color:var(--navy-d)}
+.ft-nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px}
+.ft-nav a{display:inline-block;color:#fff;font-weight:700}
+.ft-bottom b{color:#fff}
+.fbar .btn-line{height:48px;padding:0 20px;font-size:15px}
+@media (max-width:640px){.fbar .btn-line{height:44px;padding:0 14px;font-size:14px}.fbar p{display:none}.fbar{padding-left:10px}.fbar .btn{flex:1}}

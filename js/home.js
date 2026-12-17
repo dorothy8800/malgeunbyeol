@@ -4,13 +4,11 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const openModal=window.MB_openModal, closeModal=window.MB_closeModal;
 const pad=n=>String(n).padStart(2,'0');
 const spaces=[
- {t:'대기실',img:'lobby.jpg',d:'아이와 부모가 편안하게 기다릴 수 있도록 밝은 채광과 책, 소파를 갖춘 공간입니다. 상담 전 긴장을 내려놓는 첫 번째 쉼터가 되어줍니다.'},
- {t:'개인 상담실',img:'counsel-room.jpg',d:'조용하고 아늑한 1:1 상담 공간입니다. 외부와 분리된 환경에서 마음 깊은 이야기를 안심하고 나눌 수 있습니다.'},
- {t:'놀이실',img:'play.jpg',d:'다양한 놀잇감이 준비된 놀이치료 공간입니다. 아이는 놀이를 통해 감정을 표현하고 긍정적인 자아상을 키워갑니다.'},
- {t:'모래놀이실',img:'sand.jpg',d:'모래상자와 수백 개의 피규어가 마련된 공간입니다. 내담자의 비밀을 최우선으로 하며, 스스로 치유하고 성장하도록 돕습니다.'},
- {t:'피규어 컬렉션',img:'sandshelf.jpg',d:'사람, 동물, 자연, 상징물까지 세심하게 분류된 피규어로 말로 다 하지 못한 마음을 표현할 수 있습니다.'},
- {t:'배움실 (집단교육실)',img:'group.jpg',d:'부모교육, 리더십, 양육 코칭과 아동 언어 발달을 돕는 집단 교육이 이루어지는 공간입니다.'},
- {t:'창의실',img:'creative.jpg',d:'미술 활동과 소그룹 프로그램을 위한 공간으로, 아이들의 창의적인 표현을 지지합니다.'}
+ {t:'대기실',img:'lobby.jpg',d:''},
+ {t:'모래놀이실',img:'sand.jpg',d:''},
+ {t:'놀이치료실',img:'play.jpg',d:''},
+ {t:'집단상담실',img:'group.jpg',d:''},
+ {t:'개인 상담실',img:'counsel-room.jpg',d:''}
 ];
 
 /* ---------- hero slider: 이미지가 천천히 살짝만 바뀌도록 (페이드 2.5초 · 7초마다) ---------- */

@@ -7,8 +7,8 @@ const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 /* ---------- 사이트맵 ---------- */
 const SITEMAP=[
- {id:'about',t:'센터소개',href:'#about',sub:[['인사말·비전','#greeting'],['전문가 소개','#expert'],['센터 공간','#space'],['오시는 길','#location']]},
- {id:'guide',t:'상담안내',href:'#guide',sub:[['상담 내용','#target'],['심리검사','#test'],['상담절차','#process'],['바우처','#voucher']]},
+ {id:'about',t:'센터소개',href:'#about',sub:[['인사말','#greeting'],['비전','#vision'],['전문가 소개','#expert'],['센터 공간','#space'],['오시는 길','#location']]},
+ {id:'guide',t:'상담안내',href:'#guide',sub:[['상담 내용','#target'],['심리검사','#test'],['상담 절차','#process'],['바우처','#voucher']]},
  {id:'shop',t:'상품판매',href:'#shop',sub:[['마음구급상자','#shop-kit'],['도서','#shop-book'],['수업 키트','#shop-class'],['캐릭터 키링','#shop-keyring']]},
  {id:'community',t:'커뮤니티',href:'#community',sub:[['공지사항','#notice'],['갤러리','#gallery'],['Q&A','#qna']]}
 ];
@@ -60,7 +60,7 @@ totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const topLinks=$$('#gnb>li>a');
 const setTop=v=>topLinks.forEach(a=>a.classList.toggle('on',a.dataset.v===v));
 {
-  const MAP={'sec-about':'about','sec-location':'about','sec-programs':'guide','sec-worry':'guide','sec-process':'guide'};
+  const MAP={'sec-programs':'guide','sec-worry':'guide','sec-process':'guide'};
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(PAGE==='home'&&e.isIntersecting)setTop(MAP[e.target.id])}),{rootMargin:'-45% 0px -50% 0px'});
   addEventListener('scroll',()=>{if(PAGE==='home'&&scrollY<innerHeight*.6)setTop('')},{passive:true});
   Object.keys(MAP).forEach(id=>{const el=document.getElementById(id);el&&so.observe(el)});
@@ -108,9 +108,7 @@ const FORMSPREE_ID='myejeewa';
 const form=$('#rForm'), done=$('#rDone'), rDate=$('#rDate'), rTime=$('#rTime');
 const pad=n=>String(n).padStart(2,'0');
 function fillTimes(){
-  const d=rDate.value?new Date(rDate.value+'T00:00'):null, sat=d&&d.getDay()===6;
-  const hours=sat?[10,11,12,13,14,15]:[9,10,11,12,13,14,15,16,17];
-  rTime.innerHTML='<option value="">시간 상관없음</option>'+hours.map(h=>`<option>${pad(h)}:00</option>`).join('');
+  rTime.innerHTML=['오전 (9시~12시)','오후 (12시~3시)','오후 (3시~6시)','토요일 예약'].map(t=>`<option>${t}</option>`).join('');
 }
 function resetForm(){form.reset();form.hidden=false;done.hidden=true;$$('#rForm .field').forEach(f=>f.classList.remove('err'));$('#rAgreeWrap').classList.remove('err');$('#rDateMsg').textContent='희망 날짜를 선택해 주세요.';fillTimes()}
 window.MB_resetForm=()=>form&&resetForm();
@@ -121,7 +119,7 @@ if(form){
     const d=new Date(rDate.value+'T00:00'), day=d.getDay(), f=rDate.closest('.field');
     if(day===0){$('#rDateMsg').textContent='일요일은 휴무입니다. 다른 날짜를 선택해 주세요.';f.classList.add('err');rDate.value=''}
     else{f.classList.remove('err');$('#rDateMsg').textContent='희망 날짜를 선택해 주세요.';if(day===6)showToast('토요일은 예약 상담으로 운영됩니다')}
-    fillTimes();
+    fillTimes(); if(rDate.value&&new Date(rDate.value+'T00:00').getDay()===6)rTime.value='토요일 예약';
   });
   fillTimes();
   $('#rTel').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=v.length<4?v:v.length<8?v.replace(/(\d{3})(\d+)/,'$1-$2'):v.replace(/(\d{2,3})(\d{3,4})(\d{4})/,'$1-$2-$3')});
@@ -135,7 +133,7 @@ if(form){
     const ag=$('#rAgree').checked; $('#rAgreeWrap').classList.toggle('err',!ag); if(!ag)ok=false;
     if(!ok){const f=form.querySelector('.err input')||$('#rAgree');f.focus();return}
     const d=new Date(rDate.value+'T00:00'), wk='일월화수목금토'[d.getDay()];
-    const when=`${d.getMonth()+1}월 ${d.getDate()}일(${wk}) ${rTime.value||'시간 무관'}`;
+    const when=`${d.getMonth()+1}월 ${d.getDate()}일(${wk}) ${rTime.value}`;
     const safe=s=>s.replace(/[<>&"]/g,'');
     $('#rDoneMsg').innerHTML=`<b>${safe(n.value.trim())}</b>님, ${form.who.value} 상담 · ${when}<br>신청을 받았습니다. 센터에서 <b>${safe(t.value)}</b>로<br>전화드려 일정을 확정할게요.`;
     const btn=form.querySelector('button[type=submit]');
@@ -186,7 +184,7 @@ function show(id,smooth){
     $$('.view').forEach(x=>x.hidden=x.dataset.view!==v);
     PAGE=v; document.body.dataset.page=v; smooth=false;
     const titles={home:'',about:'센터소개',guide:'상담안내',shop:'상품판매',community:'커뮤니티',reserve:'상담예약'};
-    document.title=(titles[v]?titles[v]+' | ':'')+'맑은별 성장연구소 | 아동·청소년·성인·가족 심리상담';
+    document.title=(titles[v]?titles[v]+' | ':'')+'맑은별 성장연구소 | 광주 아동상담·놀이치료·심리검사';
   }
   setTop(v==='home'?'':v);
   onScroll();
