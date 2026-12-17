@@ -1,7 +1,7 @@
 /* 맑은별 성장연구소 — 메인 페이지 전용 */
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const PROGRAMS=window.MB_PROGRAMS, ARROW=window.MB_ARROW, openModal=window.MB_openModal, closeModal=window.MB_closeModal;
+const openModal=window.MB_openModal, closeModal=window.MB_closeModal;
 const pad=n=>String(n).padStart(2,'0');
 const spaces=[
  {t:'대기실',img:'lobby.jpg',d:'아이와 부모가 편안하게 기다릴 수 있도록 밝은 채광과 책, 소파를 갖춘 공간입니다. 상담 전 긴장을 내려놓는 첫 번째 쉼터가 되어줍니다.'},
@@ -13,7 +13,7 @@ const spaces=[
  {t:'창의실',img:'creative.jpg',d:'미술 활동과 소그룹 프로그램을 위한 공간으로, 아이들의 창의적인 표현을 지지합니다.'}
 ];
 
-/* ---------- hero slider ---------- */
+/* ---------- hero slider: 이미지가 천천히 살짝만 바뀌도록 (페이드 2.5초 · 7초마다) ---------- */
 const slides=$$('#heroMedia .slide'), bars=$$('#heroBars button'), cap=$('#heroCap'), media=$('#heroMedia');
 let hi=0, playing=true, timer;
 function goHero(i){
@@ -24,7 +24,7 @@ function goHero(i){
   bars[hi].classList.add('on'); cap.textContent=slides[hi].dataset.cap;
   restart();
 }
-function restart(){clearTimeout(timer); if(playing) timer=setTimeout(()=>goHero(hi+1),6000)}
+function restart(){clearTimeout(timer); if(playing) timer=setTimeout(()=>goHero(hi+1),7000)}
 bars.forEach((b,i)=>b.onclick=()=>goHero(i));
 $('#heroPlay').onclick=function(){
   playing=!playing; media.classList.toggle('paused',!playing);
@@ -34,53 +34,6 @@ $('#heroPlay').onclick=function(){
 };
 restart();
 
-
-/* ---------- programs: 일반상담/바우처상담 탭 + 캐러셀 ---------- */
-const car=$('#pCar'), ptabs=$('#ptabs'), pill=ptabs.querySelector('i');
-let curTab='general';
-const pPrev=$('#pPrev'),pNext=$('#pNext'),pBar=$('#pBar');
-function carUpdate(){
-  const max=car.scrollWidth-car.clientWidth, r=max>0?car.scrollLeft/max:0;
-  const w=Math.min(1,Math.max(car.clientWidth/car.scrollWidth,.15));
-  pBar.style.width=(w*100)+'%'; pBar.style.transform=`translateX(${w<1?r*(1/w-1)*100:0}%)`;
-  pPrev.disabled=car.scrollLeft<5; pNext.disabled=car.scrollLeft>max-5;
-}
-function renderCards(){
-  car.innerHTML=PROGRAMS[curTab].map((p,i)=>`<article class="pcard"><div class="ph"><img src="images/${p.img}" alt="${p.t}" loading="lazy" draggable="false"></div><div class="bd"><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><h3>${p.t}</h3><p>${p.d}</p><button class="more" data-pd="${i}">자세히 보기 ${ARROW}</button></div></article>`).join('');
-  car.scrollLeft=0; car.classList.remove('swap'); void car.offsetWidth; car.classList.add('swap'); carUpdate();
-}
-function movePill(){const b=ptabs.querySelector('button.on');pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft-6}px)`}
-function setTab(t){
-  if(!PROGRAMS[t])return;
-  ptabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  movePill(); if(t!==curTab){curTab=t;renderCards()}
-}
-ptabs.addEventListener('click',e=>{const b=e.target.closest('button');b&&setTab(b.dataset.tab)});
-function cardStep(){const c=car.querySelector('.pcard');return c?c.offsetWidth+24:300}
-pPrev.onclick=()=>car.scrollBy({left:-cardStep()});
-pNext.onclick=()=>car.scrollBy({left:cardStep()});
-car.addEventListener('scroll',carUpdate,{passive:true}); addEventListener('resize',()=>{carUpdate();movePill()});
-renderCards(); requestAnimationFrame(movePill); document.fonts&&document.fonts.ready.then(movePill);
-let down=false,sx=0,sl=0,moved=false;
-car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=car.scrollLeft});
-addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;car.classList.add('drag')}car.scrollLeft=sl-dx});
-addEventListener('pointerup',()=>{if(!down)return;down=false;car.classList.remove('drag')});
-car.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
-
-window.MB_onAnchor=null;
-
-/* 프로그램 상세 모달 */
-document.addEventListener('click',e=>{const pd=e.target.closest('[data-pd]'); if(pd){e.preventDefault();showProgram(+pd.dataset.pd)}});
-function showProgram(i){
-  const p=PROGRAMS[curTab][i];
-  $('#pdImg').src='images/'+p.img; $('#pdImg').alt=p.t;
-  $('#pdTags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
-  $('#pdTitle').textContent=p.t; $('#pdDesc').textContent=p.d;
-  $('#pdList').innerHTML=p.l.map(x=>`<li>${x}</li>`).join('');
-  $('#pdMore').href='#'+curTab;
-  $('#pdBtn').onclick=()=>{closeModal($('#m-program'));window.MB_resetForm();openModal('reserve')};
-  openModal('program');
-}
 
 /* ---------- space gallery ---------- */
 const sTabs=$('#sTabs'), sThumbs=$('#sThumbs'), sImg=$('#sImg'); let si=0;

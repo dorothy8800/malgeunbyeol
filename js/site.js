@@ -7,40 +7,28 @@ const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 /* ---------- 사이트맵 ---------- */
 const SITEMAP=[
- {id:'about',t:'센터소개',href:'#about',sub:[['인사말·비전','#greeting'],['전문가 소개','#expert'],['오시는 길','#location']]},
- {id:'guide',t:'상담안내',href:'#guide',sub:[['대상별 상담','#target'],['심리검사','#test'],['상담절차','#process']]},
- {id:'programs',t:'상담영역',href:'#programs',sub:[['일반상담','#general'],['바우처상담','#voucher']]},
- {id:'community',t:'커뮤니티',href:'#community',sub:[['공지사항','#notice'],['갤러리','#sec-gallery'],['Q&A','#qna']]},
- {id:'shop',t:'상품판매',href:'#shop',sub:[['맑은별 마음구급상자','#shop-kit'],['책판매','#shop-book'],['수업키트','#shop-class']]},
- {id:'reserve',t:'상담예약',href:'#reserve',sub:[['온라인 예약 신청','#reserve']]}
+ {id:'about',t:'센터소개',href:'#about',sub:[['인사말·비전','#greeting'],['전문가 소개','#expert'],['센터 공간','#space'],['오시는 길','#location']]},
+ {id:'guide',t:'상담안내',href:'#guide',sub:[['상담 내용','#target'],['심리검사','#test'],['상담절차','#process'],['바우처','#voucher']]},
+ {id:'shop',t:'상품판매',href:'#shop',sub:[['마음구급상자','#shop-kit'],['도서','#shop-book'],['수업 키트','#shop-class'],['캐릭터 키링','#shop-keyring']]},
+ {id:'community',t:'커뮤니티',href:'#community',sub:[['공지사항','#notice'],['갤러리','#gallery'],['Q&A','#qna']]}
 ];
-const READY=new Set(['#community','#notice','#qna','#shop','#shop-kit','#shop-book','#shop-class']);
+/* 상담예약은 메뉴에서 빼고 버튼으로만 둡니다 */
+const READY=new Set([]);
 $('#gnb').innerHTML=SITEMAP.map(m=>`<li><a href="${m.href}" data-v="${m.id}">${m.t}</a><div class="sub">${m.sub.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('')}</div></li>`).join('');
 $('#maccs').innerHTML=SITEMAP.map(m=>`<div class="macc"><button aria-expanded="false">${m.t}${CHEV}</button><div class="msub"><div>${m.sub.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join('')}</div></div></div>`).join('');
 $$('.macc>button').forEach(b=>b.onclick=()=>{const p=b.parentNode,o=!p.classList.contains('open');$$('.macc').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false)});if(o){p.classList.add('open');b.setAttribute('aria-expanded',true)}});
 
-/* ---------- 상담 프로그램 데이터 (기존 사이트 내용 기준) ---------- */
-const PROGRAMS={
- general:[
-  {t:'모래놀이 상담',img:'p-sandplay.jpg',tags:['유아','아동','청소년','성인'],d:'융의 분석심리학을 바탕으로, 제한된 모래상자 안에 작은 소품과 오감을 활용해 개인의 내면세계를 이미지로 표현합니다. 그 과정을 통해 스스로 치유하고 자아가 성장하도록 돕습니다.',l:['내면세계를 이미지로 표현','언어 표현이 어려운 경우에도 효과적','찾아가는 집단 모래놀이 운영']},
-  {t:'놀이 상담',img:'hero.jpg',tags:['유아','아동'],d:'아동에게 놀이는 곧 언어입니다. 자기표현이 미숙한 아동이 정서를 원활하게 표현하도록 돕고, 심리적 어려움을 치유하며 창의적인 사고와 의사소통을 촉진해 긍정적인 자아상을 형성하도록 돕습니다.',l:['놀이를 통한 정서 표현','창의적 사고 · 의사소통 촉진','긍정적 자아상 형성']},
-  {t:'미술 상담',img:'t-child.jpg',tags:['아동','청소년','성인'],d:'언어로 표현하기 어려운 내면의 세계를 미술 활동으로 표현하고 객관적으로 바라볼 수 있도록 돕습니다. 아동부터 성인까지 미술치료사와 창작 활동을 하며 심리적·사회적 갈등을 완화하고 자신의 강점과 잠재능력을 키웁니다.',l:['미술 활동을 통한 내면 표현','심리적 · 사회적 갈등 완화','강점과 잠재능력 발견']},
-  {t:'언어치료 및 언어평가',img:'group.jpg',tags:['유아','아동'],d:'언어 표현, 언어 이해, 발음 등 언어 능력을 진단하고, 이를 바탕으로 개별 특성에 맞는 치료 계획을 세워 아동의 언어 발달을 촉진합니다.',l:['언어 표현 · 이해 · 발음 진단','개별 맞춤 치료 계획','언어 발달 촉진']},
-  {t:'성인 심리상담',img:'p-parent.jpg',tags:['성인'],d:'대인관계에서 오는 내적인 불안과 마음의 어려움을 해결하는 데 중점을 둡니다. 개인의 내적·심리적 어려움을 성찰하며 앞으로의 문제를 스스로 해결할 수 있는 힘을 기르도록 돕습니다.',l:['대인관계 · 내적 불안','심리적 어려움 성찰','문제해결능력 향상']},
-  {t:'부부·가족상담',img:'t-family.jpg',tags:['부부','가족'],d:'서로 다른 경험과 욕구를 이해하고, 갈등 속에서도 소통하는 방법을 함께 찾습니다. 부모교육과 양육코칭을 통해 건강한 가족 관계를 회복하도록 돕습니다.',l:['부부 갈등 · 의사소통','부모–자녀 관계','부모교육 · 양육놀이코칭']},
-  {t:'기업 EAP 상담',img:'counsel-room.jpg',tags:['기업','근로자'],d:'EAP(근로자 지원 프로그램)는 회사·업무·가정 관계에서 오는 스트레스를 상담하고 해결하도록 돕는 프로그램입니다. 업무에 부정적인 영향을 주는 다양한 심리적 이슈를 해결해 효율적으로 일할 수 있도록 회사 차원에서 제공하는 종합 심리 지원입니다.',l:['임직원 개인 심리상담','업무 · 가정 스트레스 관리','근로자 가족 지원']},
-  {t:'집단상담',img:'creative.jpg',tags:['아동','청소년','부모'],d:'학교와 지역 기관을 찾아가는 집단 모래놀이 프로그램과 부모교육 리더십, 또래 집단 상담을 운영합니다.',l:['찾아가는 집단 모래놀이','부모교육 리더십 · 양육코칭','또래 집단 상담']}
- ],
- voucher:[
-  {t:'아동·청소년 심리지원 서비스',img:'t-teen.jpg',tags:['3~18세'],who:'3~18세 · 광주 거주지역 주민센터 신청 (소견서 첨부)',d:'모래놀이상담, 놀이상담, 미술상담, 언어상담으로 개인의 심리·정서 및 행동상의 문제를 돕습니다.',l:['정서장애 · ADHD · 학교부적응','사회성 · 자신감 결여, 대인관계','눈깜박임 · 우울감 등 심리 상담']},
-  {t:'부모-자녀 놀이코칭 서비스',img:'play.jpg',tags:['만 3~6세'],who:'만 3~6세 이하 영·유아와 부모',d:'연령에 맞는 놀이로 정서지능 발달을 지원하고, 놀이 평가와 아동발달검사로 아이의 특성을 파악합니다.',l:['부모-자녀 놀이활동','감정 코칭 · 소통 방법 훈련','부모교육 · 양육코칭']},
-  {t:'건강한 가족공동체 만들기',img:'t-family.jpg',tags:['가족'],who:'세대주 한정, 구성원 2인 이상 가구 신청',d:'가족 교육과 상담으로 가족의 탄력성을 높이고 가족생활 만족도와 가족 건강성을 증진합니다.',l:['좋은 부모 역할 교육','성공 습관 훈련','개인 또는 집단상담']},
-  {t:'e튼튼이 카드',img:'p-craft.jpg',tags:['특수교육대상자'],who:'치료지원이 필요한 특수교육대상자',d:'진단·평가 결과와 장애·발달 정도를 기초로 대상자를 선정하고, 개별화교육지원팀에서 치료지원 영역과 방법을 결정합니다.',l:['심의 통과 시 치료지원카드 발급','월 12만 원 치료지원']},
-  {t:'청년마음건강지원사업',img:'counsel-room.jpg',tags:['만 19~34세'],who:'만 19세 이상 34세 이하 청년 (소득 기준 없음)',d:'심리정서 지원으로 건강성을 회복하고 삶의 질을 높이며, 심리적 문제를 예방해 건강한 사회구성원으로 설 수 있도록 돕습니다.',l:['우울 · 불안 · 강박 등 심리정서 개입','스트레스 대처능력 향상','의사소통 · 대인관계 향상']},
-  {t:'마을놀이지원 서비스 “톡톡톡 또래숲”',img:'sandshelf.jpg',tags:['만 7~12세'],who:'만 7세~12세 이하 초등학생',d:'다양한 놀이 경험과 기회를 제공해 아동의 자아효능감과 자아탄력성, 또래 관계와 사회성을 키웁니다.',l:['전통놀이 · 보드게임 · 쿠킹클래스','애착인형 · 그릇 만들기','또래 집단 상담']}
- ]
-};
-window.MB_PROGRAMS=PROGRAMS;
+/* ---------- 상담 내용 6가지 (메인 상담영역 카드 · 상담안내 원형 카드 공용) ---------- */
+const CARE=[
+ {id:'care-child',img:'c-child.jpg',age:'유아 · 아동',t:'유·아동상담',s:'놀이·모래·미술로 마음 표현',d:'<b>말로 하기 어려운 마음을</b> 놀이와 그림으로 표현하도록 도와요. 부모님 상담도 함께해요.'},
+ {id:'care-teen',img:'c-teen.jpg',age:'청소년',t:'청소년상담',s:'친구·학교·진로 고민',d:'<b>친구 관계, 학교생활, 진로 고민을</b> 아이 눈높이에서 함께 풀어가요.'},
+ {id:'care-adult',img:'c-adult.jpg',age:'성인',t:'성인상담',s:'관계 속 불안과 지친 마음',d:'<b>관계 속 불안과 지친 마음을</b> 돌아보고, 스스로 회복하는 힘을 길러요.'},
+ {id:'care-family',img:'c-family.jpg',age:'부부 · 가족',t:'부부·가족상담',s:'다시 대화하는 방법 찾기',d:'<b>서로를 이해하고,</b> 다투더라도 다시 대화하는 방법을 찾아요.'},
+ {id:'care-parent',img:'c-parent.jpg',age:'부모',t:'부모교육·코칭',s:'양육 방법과 놀이 지도',d:'<b>아이와 잘 지내는 방법을</b> 놀이 지도와 양육 코칭으로 알려드려요.'},
+ {id:'care-group',img:'c-group.jpg',age:'또래 · 집단',t:'집단상담',s:'또래와 함께 자라는 힘',d:'<b>또래와 함께</b> 관계 맺는 힘과 자신감을 키워요.'}
+];
+if($('#areaList'))$('#areaList').innerHTML=CARE.map((c,i)=>`<a class="area rv d${i%3}" href="#${c.id}"><div class="ph"><img src="images/${c.img}" alt="" loading="lazy"></div><div class="bd"><span class="age">${c.age}</span><h3>${c.t}</h3><p>${c.s}</p></div><span class="go">${ARROW}</span></a>`).join('');
+if($('#careList'))$('#careList').innerHTML=CARE.map((c,i)=>`<article class="care rv d${i%2}" id="${c.id}"><img src="images/${c.img}" alt="" loading="lazy"><div><span class="age">${c.age}</span><h3>${c.t}</h3><p>${c.d}</p></div></article>`).join('');
 
 /* ---------- toast ---------- */
 const toast=$('#toast'); let tt;
@@ -72,7 +60,7 @@ totop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const topLinks=$$('#gnb>li>a');
 const setTop=v=>topLinks.forEach(a=>a.classList.toggle('on',a.dataset.v===v));
 {
-  const MAP={'sec-about':'about','sec-space':'about','sec-location':'about','sec-guide':'guide','sec-programs':'programs','sec-reserve':'reserve'};
+  const MAP={'sec-about':'about','sec-location':'about','sec-programs':'guide','sec-worry':'guide','sec-process':'guide'};
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(PAGE==='home'&&e.isIntersecting)setTop(MAP[e.target.id])}),{rootMargin:'-45% 0px -50% 0px'});
   addEventListener('scroll',()=>{if(PAGE==='home'&&scrollY<innerHeight*.6)setTop('')},{passive:true});
   Object.keys(MAP).forEach(id=>{const el=document.getElementById(id);el&&so.observe(el)});
@@ -185,13 +173,8 @@ $$('.stabs').forEach(nav=>{
   addEventListener('scroll',()=>{if(first&&first.offsetParent&&scrollY<first.offsetTop-200)setOn(ids[0])},{passive:true});
 });
 
-/* ---------- 상담영역 카드 ---------- */
-const card=(p,i,v)=>`<article class="rv in"><div class="ph"><img src="images/${p.img}" alt="${p.t}" loading="lazy"><span class="no">${String(i+1).padStart(2,'0')}</span></div><div class="bd">${v?`<div class="who">${p.who}</div>`:''}<h3>${p.t}</h3><p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`;
-if($('#gList'))$('#gList').innerHTML=PROGRAMS.general.map((p,i)=>card(p,i,false)).join('');
-if($('#vList'))$('#vList').innerHTML=PROGRAMS.voucher.map((p,i)=>card(p,i,true)).join('');
-
 /* ---------- 페이지 전환 (해시 라우팅) ---------- */
-const VIEWS=['home','about','guide','programs','reserve'];
+const VIEWS=['home','about','guide','shop','community','reserve'];
 function viewOf(id){
   if(VIEWS.includes(id))return id;
   const el=document.getElementById(id); const v=el&&el.closest('.view');
@@ -202,13 +185,13 @@ function show(id,smooth){
   if(v!==PAGE){
     $$('.view').forEach(x=>x.hidden=x.dataset.view!==v);
     PAGE=v; document.body.dataset.page=v; smooth=false;
-    const titles={home:'',about:'센터소개',guide:'상담안내',programs:'상담영역',reserve:'상담예약'};
+    const titles={home:'',about:'센터소개',guide:'상담안내',shop:'상품판매',community:'커뮤니티',reserve:'상담예약'};
     document.title=(titles[v]?titles[v]+' | ':'')+'맑은별 성장연구소 | 아동·청소년·성인·가족 심리상담';
   }
   setTop(v==='home'?'':v);
   onScroll();
   const el=VIEWS.includes(id)?null:document.getElementById(id);
-  if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:smooth?'smooth':'auto'}));
+  if(el){requestAnimationFrame(()=>el.scrollIntoView({behavior:smooth?'smooth':'auto'}));if(el.classList.contains('care')||el.classList.contains('shop-card')){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
   else scrollTo({top:0,behavior:smooth?'smooth':'auto'});
   if(v==='reserve'&&form&&!form.hidden){} 
 }
